@@ -33,6 +33,7 @@ main>h1,main>.headline{margin-top:clamp(22px,3vw,56px);margin-bottom:clamp(30px,
 .mast canvas{position:absolute;top:-20%;width:100%;height:140%;pointer-events:none;opacity:0}
 .position{margin-top:1.4vw;font-size:clamp(18px,1.55vw,30px);letter-spacing:-.046em}
 .position a{font-size:16px;letter-spacing:-.03em;white-space:nowrap}
+.positionlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
 .stage{--w:clamp(170px,29.2vw,420px);--r:calc(2.3955 * var(--w));position:relative;overflow:hidden;perspective:calc(5.24 * var(--w));perspective-origin:50% 25%;height:calc(1.5 * var(--w));margin:clamp(16px,1.65vw,42px) 0 12px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .axis,.ring,.tile{position:absolute}.axis,.ring{width:0;height:0;transform-style:preserve-3d}.axis{top:calc(.4625 * var(--w));left:50%;transform:translateZ(calc(-1 * var(--r))) rotateX(-9deg)}
 .tile{width:var(--w);height:calc(var(--w)*1.19);top:calc(var(--w)*-.595);left:calc(var(--w)*-.5);backface-visibility:hidden;cursor:zoom-in;transform:rotateY(calc(var(--i,0) * 30deg)) translateZ(var(--r));-webkit-user-drag:none}
@@ -111,7 +112,7 @@ header .button{padding:0 12px;min-height:40px;font-size:13px;gap:6px}.actions{ma
 #menu{display:block;font-size:14px;min-height:42px;min-width:45px;text-align:right}
 nav{display:none;order:4;width:100%;padding-top:12px;justify-content:space-between;border-top:1px solid var(--line);font-size:18px}
 nav.open{display:flex}
-.mast{margin-top:14px}.position{margin-top:16px;align-items:flex-start;gap:10px;flex-wrap:wrap}.position p{font-size:clamp(17px,4vw,23px);max-width:33ch;line-height:1.3;text-wrap:balance}.position a{font-size:14px}
+.mast{margin-top:14px}.position{margin-top:16px;align-items:flex-start;gap:10px;flex-wrap:wrap}.position p{font-size:clamp(17px,4vw,23px);max-width:33ch;line-height:1.3;text-wrap:balance}.position a{font-size:14px}.positionlinks{justify-content:center}
 .stage{--w:clamp(170px,38vw,260px);margin:22px 0 6px}.rail{grid-template-columns:1fr auto;gap:9px;padding:14px 0}
 #current{grid-row:1;grid-column:1/-1;gap:10px;flex-wrap:wrap}#current b{font-size:16px}#current span{font-size:13px}
 .manifest,.process,#services,.contactgrid,.bio{grid-template-columns:1fr;gap:24px}
@@ -189,6 +190,18 @@ figcaption{margin-top:14px}
 .steps a:hover h3{color:#336887}
 .notes,.questions{grid-template-columns:1fr 1fr;align-items:start;padding-top:40px;border-top:1px solid var(--line)}
 .notes p{font-size:clamp(21px,1.85vw,36px);line-height:1.32;max-width:36ch;margin-bottom:22px}
+.howitworks{margin-top:var(--space);scroll-margin-top:36px}
+.howintro{font-size:clamp(21px,1.85vw,36px);line-height:1.32;letter-spacing:-.04em;max-width:38ch;margin:8px 0 36px;text-wrap:pretty}
+.clientsteps,.startlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.clientsteps li,.startlist li{display:grid;grid-template-columns:55px 1fr;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding-block:22px}
+.clientsteps span,.startlist span{font-size:14px;color:var(--muted);padding-top:6px}
+.clientsteps h3{margin:0 0 8px;font-size:clamp(22px,1.7vw,34px)}
+.clientsteps p,.startlist p{max-width:52ch;letter-spacing:-.02em;line-height:1.45}
+.clientsteps p{color:var(--muted)}
+.starthead{margin:42px 0 8px;font-size:clamp(22px,1.7vw,34px)}
+.startlist p{font-size:clamp(17px,1.2vw,22px)}
+.softnote{margin:32px 0 22px;max-width:46ch;font-size:clamp(17px,1.25vw,22px);line-height:1.45;letter-spacing:-.03em}
+.howitworks .button{margin-bottom:8px}
 .biglink{display:block;margin:2.5vw 0}.biglink .mast{margin:0}.biglink svg{height:17vw}
 .trio{grid-template-columns:repeat(3,1fr);align-items:start}.trio .fluid:nth-child(2){margin-top:6vw}
 .statement{grid-template-columns:1fr 2fr}.statement p{font-size:clamp(28px,3vw,60px);line-height:1.15;letter-spacing:-.045em}
@@ -227,6 +240,12 @@ nav.open{overflow:hidden;flex-direction:column;align-items:flex-start;gap:0;font
 .offers h3{margin:10px 0}.offers p{margin-bottom:12px}.diary,.totals{grid-template-columns:1fr 1fr;gap:22px 12px}
 .steps a{grid-template-columns:28px 1fr;gap:6px}.steps a span:last-child{grid-column:2;font-size:14px}
 .trio{gap:8px}.trio .fluid{aspect-ratio:2/3}.notes,.questions{padding-top:24px}
+.howitworks{scroll-margin-top:28px}
+.howintro{margin:4px 0 24px;font-size:clamp(20px,5.2vw,28px)}
+.clientsteps li,.startlist li{grid-template-columns:32px 1fr;gap:8px;padding-block:18px}
+.clientsteps h3,.starthead{font-size:clamp(20px,5.4vw,26px)}
+.starthead{margin-top:32px}
+.howitworks .button{width:100%;white-space:normal;text-align:center;min-height:48px;padding:12px 16px}
 main>.mast{margin-top:20px}main>.mast svg{height:24vw}.about main>.mast{width:68vw}.contact main>.mast{width:auto}.work main>.mast{width:55vw}
 .spread{grid-template-columns:1fr}.artstage{height:45dvh}.sheet{height:62%}.sheet img{max-height:100%}#stack{bottom:6px;font-size:13px;padding:7px 12px}
 }
