@@ -1,6 +1,6 @@
 # veeepulll
 
-Static portfolio for [vipulpapriwal.github.io](https://vipulpapriwal.github.io).
+Static portfolio for [veeepulll.github.io](https://veeepulll.github.io).
 
 GitHub Pages serves these files from the repository root. There is no build step.
 
