@@ -20,7 +20,7 @@ menu.onclick=()=>expand(!nav.classList.contains('open'));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}
 });
-document.addEventListener('click',e=>{if(!e.target.closest('header'))expand(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a'))expand(false)});
 const params=new URLSearchParams(location.search);
 const section=Object.hasOwn(services,params.get('type'))?params.get('type'):'all';
 const pad=v=>String(v).padStart(2,'0');
@@ -304,7 +304,7 @@ const watch=new IntersectionObserver(entries=>{
   watch.unobserve(target);enter(target)
  }
 });
-$$('main h2,.feature,.piece,.offers article,.steps a,.interests,.facts,.fluid,[data-count],.social,.contactgrid,.trio').forEach(el=>watch.observe(el));
+$$('main h2,.feature,.piece,.offers article,.steps a,.clientsteps li,.startlist li,.interests,.facts,.fluid,[data-count],.social,.contactgrid,.trio').forEach(el=>watch.observe(el));
 const paragraphs=$$('.words').map(el=>{
  const nodes=[],scan=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
  while(scan.nextNode())nodes.push(scan.currentNode);
