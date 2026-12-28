@@ -1,13 +1,13 @@
 # veeepulll
 
-Static portfolio for [vipulpapriwal.github.io](https://vipulpapriwal.github.io).
+Static portfolio for [veeepulll.github.io](https://veeepulll.github.io/).
 
 GitHub Pages serves these files from the repository root. There is no build step.
 
 ## Pages
 
-- `index.html` — home, including the How It Works section for shops and small businesses
-- `work.html` — all work, with filters for campaigns, explainers, illustrations, and photography
+- `index.html` — what you can hire, selected work, how a project works, and contact
+- `work.html` — all work, with filters for posters, explainers, illustrations, and photography
 - `about.html` — about and personal photographs
 - `contact.html` — email and social links
 
