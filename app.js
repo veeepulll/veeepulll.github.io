@@ -2,13 +2,19 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const prefers=matchMedia('(prefers-reduced-motion:reduce)');
 const byId=new Map(pieces.map(p=>[p.id,p]));
-const services={bh:'Campaigns',ps:'Explainers',ebg:'Illustrations',photo:'Photography'};
+const services={bh:'Posters',ps:'Explainers',ebg:'Illustrations',photo:'Photography'};
 const series={
- bh:['Campaign artwork','https://x.com/bharatamverse','Have a campaign in mind? Let’s talk about a visual direction for it.'],
- ps:['Visual explainer','https://x.com/psychsync_','What idea would you like your audience to see differently?'],
- ebg:['Illustration','https://x.com/eBhagavadGeeta','Looking for a cover or a series of illustrations for your story?'],
- photo:['Personal photography','https://mallow.art/u/vipul','A personal photograph, taken with a camera.']
+ bh:['Poster','https://x.com/bharatamverse','A poster from one of my own projects. I can make one like this for an event, offer, product or launch.'],
+ ps:['Explainer','https://x.com/psychsync_','An explainer from one of my own projects. I can make a post or a small set of slides like this for you.'],
+ ebg:['Illustration','https://x.com/eBhagavadGeeta','An illustration from one of my own projects. I can make a cover, a scene or a set of pictures for your story.'],
+ photo:['Personal photography','https://mallow.art/u/vipul','A photograph of my own, taken with a camera.']
 };
+const EMAIL='veeepulll@gmail.com';
+const MAIL_SUBJECT="A design I'd like to make";
+function mailLink(make){
+ const body="Hi veeepulll,\n\nI'd like to make:"+(make?' '+make:'')+"\n\nI'll use it for (optional):\n\nWhen I need it (optional):\n";
+ return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(MAIL_SUBJECT)+'&body='+encodeURIComponent(body)
+}
 const menu=$('#menu'),nav=$('#nav'),viewer=$('#viewer');
 function expand(open){
  const wasOpen=nav.classList.contains('open');
@@ -42,7 +48,7 @@ function display(){
  for(const el of cards)el.hidden=!seen.has(el.dataset.piece);
  archive.classList.toggle('list',view==='list');
  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
- const prefix=section==='photo'?'Personal photography · Camera':section==='all'?'All work':services[section]+' · AI art';
+ const prefix=section==='photo'?'Photography · camera':section==='all'?'All work':services[section];
  $('#results').textContent=prefix+'   /   '+(group.length?(start+1)+'–'+(start+seen.size)+' of '+group.length:'0 works');
  $('#empty').hidden=!!group.length;
  const pagination=$('#pages');pagination.replaceChildren();
@@ -109,7 +115,7 @@ function syncViewer(){
  $('#invite').textContent=copy;
  const a=$('#request');
  a.href=photo?follow:'contact.html?type='+k+'&art='+item.id;
- a.textContent=photo?'View Mallow ↗':'Connect now ↗';
+ a.textContent=photo?'View Mallow ↗':'Email me ↗';
  a.target=photo?'_blank':'_self';a.rel='noopener';
  if(!viewer.open){
   viewer.showModal();
@@ -161,7 +167,7 @@ addEventListener('hashchange',syncViewer);syncViewer();
 for(const b of $$('[data-copy]')){
  const label=b.textContent;let reset;
  b.onclick=async()=>{
-  const text=b.dataset.copy==='email'?$('.mail').textContent:location.href;
+  const text=b.dataset.copy==='email'?(($('.mail')&&$('.mail').textContent)||EMAIL).trim():location.href;
   try{await navigator.clipboard.writeText(text);b.textContent='Copied';clearTimeout(reset);reset=setTimeout(()=>b.textContent=label,1700)}
   catch{prompt(label,text)}
  }
@@ -169,13 +175,14 @@ for(const b of $$('[data-copy]')){
 if($('#topics')){
  const ref=byId.get(params.get('art'));
  const validRef=ref&&ref.section!=='photo'?ref:null;
- const prompts={
-  bh:'What should people remember about your campaign? Tell me where the artwork will appear.',
-  ps:'What idea needs explaining? Tell me who you want to reach and what they should understand.',
-  ebg:'What story are you telling? Share a passage, an outline or a mood you have in mind.'
+ const offers={
+  bh:{make:'a poster',prompt:'Tell me about the poster. Include the event, offer, product or launch, and say if it is for posting online or printing.'},
+  ps:{make:'a social post or explainer carousel',prompt:'Tell me the topic, and whether you need one post or a small set of swipe-through slides.'},
+  ebg:{make:'illustrations for a story',prompt:'Tell me about the book, article or story, and whether you need a cover, a scene or a set of pictures.'},
+  small:{make:'a small visual update',prompt:'Tell me about the profile picture, cover image, or the poster or post you would like a cleaner version of.'}
  };
- let chosen=Object.hasOwn(prompts,section)?section:validRef?.section;
- const email=$('.mail').textContent;
+ const asked=params.get('type');
+ let chosen=Object.hasOwn(offers,asked)?asked:(validRef?validRef.section:null);
  if(validRef){
   const a=document.createElement('a'),img=new Image();img.src=ref.thumb;img.alt=ref.alt;a.href='work.html?type='+ref.section+'#'+ref.id;
   a.textContent='Reference — '+ref.title+' ↗';a.className='textlink';
@@ -185,10 +192,15 @@ if($('#topics')){
   for(const a of $$('[data-topic]')){
    if(a.dataset.topic===chosen)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')
   }
-  const title=services[chosen]||'Artwork',sub=title+' enquiry'+(validRef?' — '+ref.title:'');
-  const body='Hi veeepulll,\n\n'+(validRef?'I liked “'+ref.title+'” from '+ref.collection+'.\n\n':'')+'I’d like to discuss '+({bh:'a campaign',ps:'a visual explainer',ebg:'an illustration'}[chosen]||'a project')+'.\n\n';
-  if(chosen)$('#prompt').textContent=prompts[chosen];
-  $('#write').href='mailto:'+email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)
+  const offer=offers[chosen];
+  let make=offer?offer.make:'';
+  if(validRef){
+   const like='something like “'+ref.title+'”';
+   make=make?make+' — '+like:like
+  }
+  $('#prompt').hidden=!offer;
+  $('#prompt').textContent=offer?offer.prompt:'';
+  $('#write').href=mailLink(make)
  }
  for(const a of $$('[data-topic]'))a.onclick=e=>{
   e.preventDefault();chosen=a.dataset.topic;const u=new URL(location.href);u.searchParams.set('type',chosen);history.replaceState(null,'',u);choose()
