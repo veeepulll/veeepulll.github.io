@@ -165,7 +165,7 @@ main>.mast svg{height:clamp(96px,16vw,300px)}
 .fluid{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;background:#d8d8d0}
 .fluid img,.fluid canvas{height:100%;width:100%;object-fit:cover;display:block}
 .fluid canvas{position:absolute;inset:0;pointer-events:none}
-#selected{scroll-margin-top:26px}.headline span{font-size:16px}
+#selected{scroll-margin-top:26px}.headline>span{font-size:16px}.headline h2 span{font-size:inherit;letter-spacing:inherit}
 .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4.2vw,78px) 20px}
 .feature .frame{aspect-ratio:4/3;background:#e5e3dc}.feature .frame img{object-fit:cover}
 .feature:first-child img{object-position:50% 41%}

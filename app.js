@@ -198,7 +198,8 @@ if($('#topics')){
    const like='something like “'+ref.title+'”';
    make=make?make+' — '+like:like
   }
-  $('#prompt').textContent=offer?offer.prompt:'A rough idea is fine. I’ll reply with a few thoughts and let you know the price.';
+  $('#prompt').hidden=!offer;
+  $('#prompt').textContent=offer?offer.prompt:'';
   $('#write').href=mailLink(make)
  }
  for(const a of $$('[data-topic]'))a.onclick=e=>{
